@@ -39,10 +39,11 @@ GEODATA_DIR = os.path.join(PARENT_DIR, 'geodata')
 # API Keys (Copied from HayOS.py)
 NEWS_API_KEY = "API_KEY"
 OPENROUTER_API_KEY = "API_KEY"
+TWITTER_BEARER_TOKEN = os.getenv("TWITTER_BEARER_TOKEN", "YOUR_BEARER_TOKEN_HERE")
 
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'secret-key'
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'secret-key')
 app.config['UPLOAD_FOLDER'] = os.path.join(BASE_DIR, 'uploads')
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
@@ -51,6 +52,11 @@ os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 # -----------------------------------------------------------------
 news_cache = {}
 NEWS_CACHE_LIMIT = 15 # minutes
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        return f(*args, **kwargs)
+    return decorated_function
 
 
 #
